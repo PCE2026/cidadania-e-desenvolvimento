@@ -1200,7 +1200,9 @@ function carregarFac(tentativa){
   sheetGet('getFacilitadores','',function(res){ facList=(res&&res.dados)||[]; checkDone(); });
 }
 
+var facListAtual=[];
 function renderFac(projList, facList){
+  facListAtual=facList||[];
   var cont=document.getElementById('fac-content');
   // Só mostrar projetos onde o DT solicitou facilitador externo
   projList=projList.filter(function(row){
@@ -1277,7 +1279,7 @@ function guardarComentarioFac(btn, id){
   var ta=document.getElementById('fac-com-'+id);
   var txt=ta?ta.value.trim():'';
   if(!txt){ alert('Escreve primeiro o comentário.'); return; }
-  var facRow=facList.find(function(f){ return String(f.idProjeto)===String(id); });
+  var facRow=facListAtual.find(function(f){ return String(f.idProjeto)===String(id); });
   if(!facRow){ alert('Projeto não encontrado.'); return; }
   var hoje=new Date();
   var dd=('0'+hoje.getDate()).slice(-2)+'/'+('0'+(hoje.getMonth()+1)).slice(-2)+'/'+hoje.getFullYear();
